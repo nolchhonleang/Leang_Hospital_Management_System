@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hms-primary: #0369a1;
+  --hms-primary-dark: #075985;
+  --hms-accent: #0ea5e9;
+  --hms-surface: #f1f5f9;
+  --hms-card: #ffffff;
+  --hms-radius: 1rem;
+}
+
+.hms-body {
+  font-family: Inter, "Segoe UI", Roboto, sans-serif;
+  background: var(--hms-surface);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hms-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(14, 165, 233, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(3, 105, 161, 0.08), transparent);
+}
+
+.hms-gradient {
+  background: linear-gradient(145deg, #075985 0%, #0369a1 40%, #0ea5e9 75%, #38bdf8 100%);
+}
+
+.hms-gradient-mesh {
+  background:
+    linear-gradient(145deg, rgba(7, 89, 133, 0.95) 0%, rgba(3, 105, 161, 0.9) 50%, rgba(14, 165, 233, 0.85) 100%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hms-card {
+  @apply rounded-2xl border border-slate-200/70 bg-white/95 shadow-card backdrop-blur-sm transition-all duration-300;
+}
+
+.hms-card:hover {
+  @apply border-sky-200/80 shadow-soft;
+}
+
+.hms-card-interactive {
+  @apply hms-card cursor-default hover:-translate-y-0.5 hover:shadow-glow;
+}
+
+.hms-nav-link {
+  @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200;
+}
+
+.hms-nav-link:hover {
+  @apply bg-sky-50/90 text-sky-800 translate-x-0.5;
+}
+
+.hms-nav-link.router-link-active {
+  @apply bg-gradient-to-r from-sky-100 to-sky-50 text-sky-900 shadow-sm;
+}
+
+.hms-nav-link.router-link-active::before {
+  content: "";
+  @apply absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r-full bg-sky-600;
+}
+
+.hms-page-enter {
+  animation: slideUp 0.45s ease-out forwards;
+}
+
+.hms-stagger > * {
+  animation: slideUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.hms-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.hms-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.hms-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.hms-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.hms-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.hms-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+.hms-glass {
+  @apply border border-white/20 bg-white/10 backdrop-blur-md;
+}
+
+.hms-input-focus .v-field--focused {
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.hms-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+.v-theme--dark .hms-body {
+  background: #0f172a;
+}
+
+.v-theme--dark .hms-card {
+  @apply border-slate-700/60 bg-slate-800/95;
+}
+
+.v-theme--dark .hms-nav-link {
+  @apply text-slate-300;
+}
+
+.v-theme--dark .hms-nav-link:hover {
+  @apply bg-slate-700/80 text-sky-200;
+}
+
+.v-theme--dark .hms-nav-link.router-link-active {
+  @apply from-slate-700 to-slate-800 text-sky-100;
+}
+
+/* Touch-friendly minimum tap targets */
+@media (max-width: 768px) {
+  .v-btn {
+    min-height: 44px;
+  }
+}
+
+/* Prevent horizontal page scroll on mobile */
+html, body, #app {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Vuetify table horizontal scroll fallback on tablet */
+.hms-table-scroll {
+  @apply -mx-3 overflow-x-auto px-3 sm:mx-0 sm:px-0;
+}
+
+.hms-table-scroll .v-table {
+  min-width: 640px;
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+  .hms-body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}

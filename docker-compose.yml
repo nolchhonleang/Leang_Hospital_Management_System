@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: leang_postgres
+    environment:
+      POSTGRES_DB: hospital_db
+      POSTGRES_USER: hospital_user
+      POSTGRES_PASSWORD: hospital_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: leang_backend
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - postgres
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: leang_frontend
+    env_file:
+      - ./frontend/.env.example
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+  nginx:
+    build:
+      context: ./infra/nginx
+    container_name: leang_nginx
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:
